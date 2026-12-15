@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Car Price Explorer</title><meta name="description" content="Explore historical UK used-car asking prices with a reproducible XGBoost model.">
+<link rel="stylesheet" href="./car.css"><script type="module" src="./car-app.mjs"></script></head>
+<body><header class="wrap top"><a class="brand" href="./"><span class="mark">CP</span> Car Price Explorer</a><a href="https://github.com/kerimasik1577/Car-Price-Prediction-Diagnostic-Analysis-XGBoost-/pull/2">Source on GitHub</a></header>
+<main class="wrap">
+<section class="intro"><div><p class="eyebrow">UK USED CARS · HISTORICAL DATA</p><h1>Estimate an asking price</h1>
+<p>Enter a vehicle’s details, then compare the model’s estimate with similar historical UK listings.</p></div>
+<aside class="benchmark"><strong>£1,030</strong> grouped test MAE <span>3,685 listings · five group-disjoint folds</span><a href="https://github.com/kerimasik1577/Car-Price-Prediction-Diagnostic-Analysis-XGBoost-/blob/upgrade/reliable-price-benchmark/reports/grouped_benchmark.json">View benchmark</a></aside></section>
+<div class="workbench">
+<form id="the-form" class="panel"><h2>Vehicle details</h2>
+<label>Make and model<input id="title" name="title" type="text" maxlength="120" required></label>
+<div class="grid">
+<label>Registration year<input name="year" type="number" min="1886" max="2026" required></label>
+<label>Mileage (miles)<input name="mileage" type="number" min="0" max="2000000" required></label>
+<label>Fuel<select name="fuel"><option value="">Unknown</option><option>Diesel</option><option>Petrol</option><option>Electric</option><option>Petrol Hybrid</option><option>Petrol Plug-in Hybrid</option><option>Diesel Hybrid</option></select></label>
+<label>Gearbox<select name="gearbox"><option value="">Unknown</option><option>Automatic</option><option>Manual</option></select></label>
+<label>Engine size (litres)<input name="engine_l" type="number" min="0" max="20" step="0.01" placeholder="Optional"></label>
+<label>Body type<select name="body"><option value="">Unknown</option><option>SUV</option><option>Hatchback</option><option>Coupe</option><option>Estate</option><option>Saloon</option><option>Convertible</option><option>MPV</option><option>Minibus</option><option>Combi Van</option><option>Pickup</option></select></label>
+</div>
+<details><summary>More optional vehicle details</summary><div class="grid">
+<label>Previous owners<input name="owners" type="number" min="0" max="100"></label><label>Doors<input name="doors" type="number" min="1" max="12"></label>
+<label>Seats<input name="seats" type="number" min="1" max="99"></label>
+<label>Emission class<select name="emission"><option value="">Unknown</option><option>Euro 1</option><option>Euro 2</option><option>Euro 3</option><option>Euro 4</option><option>Euro 5</option><option>Euro 6</option></select></label>
+<label>Service history<select name="service_history"><option value="">Unknown</option><option>Full</option></select></label></div></details>
+<p id="error" class="error" role="alert" hidden></p>
+<div class="buttons"><button id="estimate" type="submit" disabled>Estimate asking price</button><button id="example" type="button" class="secondary" disabled>Reset example</button></div>
+</form>
+<section class="panel results" aria-labelledby="result-heading">
+<p class="eyebrow">MODEL OUTPUT</p><h2 id="result-heading">Estimated asking price</h2>
+<p id="loading" role="status" aria-live="polite">Loading the model…</p>
+<output id="price" class="price" for="title" aria-live="polite">—</output>
+<p class="hint">A historical estimate, not a live quote, completed sale or appraisal.</p>
+<ul id="warnings" class="warnings" hidden></ul>
+<div class="separation"></div>
+<h2>Comparable listings</h2><p id="match-info" class="hint"></p>
+<div id="match-table" class="tablewrap" tabindex="0" aria-label="Comparable results" hidden><table><thead><tr><th scope="col">Listing</th><th scope="col">Year</th><th scope="col">Miles</th><th scope="col">Asking price</th></tr></thead><tbody id="matches"></tbody></table></div>
+<p id="comparables-note" class="hint">Prices give context, not a confidence interval. Ranking does not use price.</p>
+</section>
+</div>
+</main>
+<footer class="wrap">The XGBoost model runs in your browser. Form values are not sent to a server. Listing data: <a href="https://www.kaggle.com/datasets/muhammadawaistayyab/used-cars-prices-in-uk">Muhammad Awais Tayyab / Kaggle</a>.</footer>
+</body></html>
