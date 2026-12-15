@@ -28,6 +28,24 @@ python -m car_price.predict examples/listing.json
 
 Training writes metrics, fold predictions, and a local model bundle to `artifacts/`. The bundle contains the native XGBoost model and its exact preprocessing state. The legacy pickle is not needed.
 
+## Streamlit demo
+
+After training locally with the bundled CSV:
+
+```bash
+python -m pip install -r requirements-demo.txt
+python -m streamlit run app/streamlit_app.py
+```
+
+Enter a vehicle to see an asking-price estimate and up to five comparable historical profiles. The app groups repeated profiles, ranks by vehicle details rather than price, and flags unseen models, sparse matches and inputs outside the observed year or mileage range. Comparable prices are context, not a calibrated prediction interval.
+
+<details>
+<summary>See the demo running on an example listing</summary>
+
+![Car Price Explorer showing an example asking-price estimate and five historical comparable listings.](images/car-price-explorer.jpg)
+
+</details>
+
 ## Data and limitations
 
 The bundled CSV matches [Muhammad Awais Tayyab's Used Cars Prices in UK dataset](https://www.kaggle.com/datasets/muhammadawaistayyab/used-cars-prices-in-uk). The publisher describes Auto Trader listings and declares **CC0** on Kaggle. These are historical asking prices, not completed sales or a live valuation feed. Premium listings and models absent from the training fold had higher errors.
