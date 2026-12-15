@@ -1,5 +1,7 @@
 # UK Used-Car Asking Price Prediction
 
+**[Open the live demo](https://kerimasik1577.github.io/Car-Price-Prediction-Diagnostic-Analysis-XGBoost-/)** · Runs in your browser, no installation needed.
+
 Estimate a historical UK **asking price in GBP** from a listing's model, mileage, year and available specifications. The [original exploratory notebook](uk_used_car_price_prediction.ipynb) is preserved; the Python pipeline is used for reproducible training and inference.
 
 ![Grouped MAE: £1,030 overall XGBoost, £2,201 comparable median, £1,834 unseen model, £5,217 above £20,000.](images/grouped-mae.svg)
